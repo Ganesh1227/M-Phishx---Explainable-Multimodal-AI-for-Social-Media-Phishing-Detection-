@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-09-25T04:36:44.590049",
+  "research_question": "Does combining user-profile, message-content, and URL evidence improve phishing detection compared with using individual modalities alone?",
+  "answer_status": "PARTIALLY ANSWERABLE WITH CURRENT DATA. Real, independent evaluation is only available for the Message-only and URL-only unimodal experiments (B, C). No verified real dataset exists to evaluate the Profile modality or any multimodal combination (A, D, E, F, G) against real, paired, phishing-labeled evidence, so the core research question cannot be answered from real data in this prototype. See docs/research_methodology.md and docs/dataset_documentation.md for the full discussion and what a real-data study would require.",
+  "experiments": {
+    "A_profile_only": {
+      "label": "Profile only",
+      "status": "SYNTHETIC_DEMO_ONLY",
+      "note": "No verified public dataset pairs profile signals with phishing ground truth (see dataset_documentation.md). Metrics below are from a SYNTHETIC demonstration dataset and must not be cited as research evidence.",
+      "dataset": "synthetic_demo_profile_v1 (SYNTHETIC \u2014 see generator docstring)",
+      "metrics": {
+        "accuracy": 0.9137,
+        "precision": 0.9207,
+        "recall": 0.9045,
+        "f1_score": 0.9125,
+        "roc_auc": 0.932,
+        "confusion_matrix": [
+          [
+            371,
+            31
+          ],
+          [
+            38,
+            360
+          ]
+        ],
+        "class_distribution": {
+          "0": 2009,
+          "1": 1991
+        },
+        "train_size": 3200,
+        "test_size": 800,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.005,
+            0.01,
+            0.0174,
+            0.0249,
+            0.0299,
+            0.0373,
+            0.0448,
+            0.0522,
+            0.0572,
+            0.0672,
+            0.0746,
+            0.0821,
+            0.1119,
+            0.1318,
+            0.1567,
+            0.2164,
+            0.4478,
+            0.5174,
+            0.5995,
+            0.6493,
+            0.6692,
+            0.7363,
+            0.806,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0276,
+            0.1382,
+            0.2965,
+            0.392,
+            0.4623,
+            0.6809,
+            0.7136,
+            0.7889,
+            0.8392,
+            0.892,
+            0.8995,
+            0.9146,
+            0.9221,
+            0.9296,
+            0.9372,
+            0.9447,
+            0.9497,
+            0.9573,
+            0.9648,
+            0.9698,
+            0.9774,
+            0.9849,
+            0.9899,
+            1.0
+          ]
+        },
+        "feature_importances": {
+          "posts": 0.3492,
+          "account_age_days": 0.2306,
+          "followers_following_ratio": 0.1297,
+          "followers": 0.1158,
+          "username_digit_ratio": 0.0832,
+          "following": 0.038,
+          "username_length": 0.0367,
+          "profile_completeness": 0.0102,
+          "bio_present": 0.0042,
+          "verified": 0.0024
+        }
+      }
+    },
+    "B_message_only": {
+      "label": "Message only",
+      "status": "REAL_RESEARCH_DATA",
+      "note": "Real, independently sourced labeled dataset (SMS Spam Collection, UCI). Used as a general spam/scam-content proxy for phishing-message signal, not a phishing-specific corpus \u2014 see dataset_documentation.md.",
+      "dataset": "SMS Spam Collection v.1 (Almeida/Gomez Hidalgo/Yamakami, UCI ML Repository, donated 2012) \u2014 spam/ham proxy for message-modality phishing signal, see dataset_documentation.md",
+      "metrics": {
+        "accuracy": 0.9797,
+        "precision": 0.9365,
+        "recall": 0.9008,
+        "f1_score": 0.9183,
+        "roc_auc": 0.9888,
+        "confusion_matrix": [
+          [
+            895,
+            8
+          ],
+          [
+            13,
+            118
+          ]
+        ],
+        "class_distribution": {
+          "0": 4516,
+          "1": 653
+        },
+        "train_size": 4135,
+        "test_size": 1034,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0011,
+            0.0011,
+            0.0022,
+            0.0033,
+            0.0055,
+            0.0066,
+            0.0111,
+            0.0166,
+            0.0288,
+            0.031,
+            0.0498,
+            0.0687,
+            0.0941,
+            0.0997,
+            0.1063,
+            0.2292,
+            0.2514,
+            0.3776,
+            0.4009,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0076,
+            0.1756,
+            0.3511,
+            0.6412,
+            0.6489,
+            0.8168,
+            0.8321,
+            0.8473,
+            0.855,
+            0.8931,
+            0.9008,
+            0.9084,
+            0.916,
+            0.9237,
+            0.9389,
+            0.9466,
+            0.9542,
+            0.9618,
+            0.9695,
+            0.9771,
+            0.9847,
+            0.9924,
+            1.0,
+            1.0
+          ]
+        },
+        "feature_importances": {
+          "call": 5.5619,
+          "urltoken": 5.3953,
+          "txt": 4.4287,
+          "text": 3.9405,
+          "reply": 3.893,
+          "free": 3.6839,
+          "to": 3.4769,
+          "mobile": 3.2364,
+          "stop": 2.9741,
+          "your": 2.8261,
+          "claim": 2.7508,
+          "chat": 2.6869,
+          "150p": 2.5639,
+          "for": 2.5397,
+          "my": -2.4888
+        }
+      }
+    },
+    "C_url_only": {
+      "label": "URL only",
+      "status": "REAL_RESEARCH_DATA",
+      "note": "Real, independently sourced labeled dataset (~420K URLs, good/bad). General malicious-URL proxy, not phishing-specific \u2014 see dataset_documentation.md. Stratified subsample used for tractability.",
+      "dataset": "Malicious URLs dataset (faizann24/Using-machine-learning-to-detect-malicious-URLs, ~420K raw URLs, good/bad labels) \u2014 general malicious-URL proxy for URL-modality phishing signal, stratified subsample used, see dataset_documentation.md",
+      "metrics": {
+        "accuracy": 0.8276,
+        "precision": 0.8401,
+        "recall": 0.8093,
+        "f1_score": 0.8244,
+        "roc_auc": 0.9239,
+        "confusion_matrix": [
+          [
+            3384,
+            616
+          ],
+          [
+            763,
+            3237
+          ]
+        ],
+        "class_distribution": {
+          "0": 20000,
+          "1": 20000
+        },
+        "train_size": 32000,
+        "test_size": 8000,
+        "sampled_from_total_rows": 411247,
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.001,
+            0.0065,
+            0.0175,
+            0.031,
+            0.0462,
+            0.0635,
+            0.0835,
+            0.104,
+            0.1192,
+            0.1437,
+            0.1633,
+            0.1867,
+            0.209,
+            0.231,
+            0.258,
+            0.284,
+            0.3113,
+            0.3422,
+            0.3912,
+            0.4517,
+            0.523,
+            0.6115,
+            0.755,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.2735,
+            0.468,
+            0.5587,
+            0.6102,
+            0.6502,
+            0.6857,
+            0.7177,
+            0.7495,
+            0.7772,
+            0.7995,
+            0.8205,
+            0.8423,
+            0.8638,
+            0.884,
+            0.9012,
+            0.917,
+            0.9333,
+            0.9497,
+            0.964,
+            0.9748,
+            0.9848,
+            0.9922,
+            0.9985,
+            1.0
+          ]
+        },
+        "feature_importances": {
+          "path_length": 0.1488,
+          "num_digits": 0.1385,
+          "suspicious_keyword_count": 0.1125,
+          "num_hyphens": 0.1067,
+          "url_entropy": 0.0929,
+          "url_length": 0.0906,
+          "num_dots": 0.0891,
+          "domain_length": 0.081,
+          "num_special_chars": 0.0431,
+          "num_subdomains": 0.0263,
+          "is_ip_hostname": 0.0205,
+          "num_query_params": 0.0193,
+          "suspicious_tld": 0.0178,
+          "has_at_symbol": 0.0061,
+          "has_percent_encoding": 0.0056,
+          "has_punycode": 0.0009,
+          "has_double_slash_redirect": 0.0003,
+          "has_https": 0.0
+        }
+      }
+    },
+    "D_profile_message": {
+      "label": "Profile + Message",
+      "status": "UNAVAILABLE",
+      "note": "Research evaluation unavailable \u2014 no dataset pairs profile and message evidence from the same real social-media event."
+    },
+    "E_message_url": {
+      "label": "Message + URL",
+      "status": "UNAVAILABLE",
+      "note": "Research evaluation unavailable \u2014 no dataset pairs message and URL evidence from the same real social-media event."
+    },
+    "F_profile_url": {
+      "label": "Profile + URL",
+      "status": "UNAVAILABLE",
+      "note": "Research evaluation unavailable \u2014 no dataset pairs profile and URL evidence from the same real social-media event."
+    },
+    "G_profile_message_url": {
+      "label": "Profile + Message + URL (full multimodal fusion \u2014 proposed approach)",
+      "status": "SYNTHETIC_DEMO_ONLY",
+      "note": "No dataset exists pairing all three modalities from the same real event. Metrics below come from a SYNTHETIC probability-level demonstration dataset (see fusion_synthetic.csv generator) and prove the fusion pipeline works end-to-end. They are NOT validated research evidence and must not be compared against experiments A-C as if on equal footing.",
+      "dataset": "synthetic_demo_fusion_v1 (SYNTHETIC \u2014 probability-level, see generator docstring)",
+      "metrics": {
+        "accuracy": 0.7536,
+        "precision": 0.9131,
+        "recall": 0.7652,
+        "f1_score": 0.8327,
+        "roc_auc": 0.8044,
+        "confusion_matrix": [
+          [
+            118,
+            49
+          ],
+          [
+            158,
+            515
+          ]
+        ],
+        "class_distribution": {
+          "0": 836,
+          "1": 3364
+        },
+        "train_size": 3360,
+        "test_size": 840,
+        "coefficients": {
+          "profile_probability": 0.6203405045790823,
+          "message_probability": 1.8618951947954692,
+          "url_probability": 2.691391373418185
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.024,
+            0.0419,
+            0.0599,
+            0.0778,
+            0.0958,
+            0.1138,
+            0.1377,
+            0.1617,
+            0.1796,
+            0.2036,
+            0.2216,
+            0.2455,
+            0.2635,
+            0.2814,
+            0.2994,
+            0.3174,
+            0.3413,
+            0.3713,
+            0.4072,
+            0.4491,
+            0.5389,
+            0.7126,
+            0.8323,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.0312,
+            0.0728,
+            0.0832,
+            0.1204,
+            0.162,
+            0.2942,
+            0.4324,
+            0.4844,
+            0.5319,
+            0.5706,
+            0.6211,
+            0.6582,
+            0.6701,
+            0.74,
+            0.7741,
+            0.8663,
+            0.948,
+            0.9658,
+            0.9718,
+            0.9807,
+            0.9866,
+            0.9911,
+            0.9955,
+            1.0
+          ]
+        },
+        "feature_importances": {
+          "profile_probability": 0.6203,
+          "message_probability": 1.8619,
+          "url_probability": 2.6914
+        }
+      }
+    }
+  }
+}

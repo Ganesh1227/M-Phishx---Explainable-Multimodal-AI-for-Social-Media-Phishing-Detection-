@@ -1,0 +1,104 @@
+{
+  "model_name": "message_model",
+  "version": "1.0.0",
+  "trained_at": "2026-09-25T04:36:28.248104",
+  "dataset_name": "SMS Spam Collection v.1 (Almeida/Gomez Hidalgo/Yamakami, UCI ML Repository, donated 2012) \u2014 spam/ham proxy for message-modality phishing signal, see dataset_documentation.md",
+  "is_demo": false,
+  "metrics": {
+    "accuracy": 0.9797,
+    "precision": 0.9365,
+    "recall": 0.9008,
+    "f1_score": 0.9183,
+    "roc_auc": 0.9888,
+    "confusion_matrix": [
+      [
+        895,
+        8
+      ],
+      [
+        13,
+        118
+      ]
+    ],
+    "class_distribution": {
+      "0": 4516,
+      "1": 653
+    },
+    "train_size": 4135,
+    "test_size": 1034,
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0011,
+        0.0011,
+        0.0022,
+        0.0033,
+        0.0055,
+        0.0066,
+        0.0111,
+        0.0166,
+        0.0288,
+        0.031,
+        0.0498,
+        0.0687,
+        0.0941,
+        0.0997,
+        0.1063,
+        0.2292,
+        0.2514,
+        0.3776,
+        0.4009,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.0076,
+        0.1756,
+        0.3511,
+        0.6412,
+        0.6489,
+        0.8168,
+        0.8321,
+        0.8473,
+        0.855,
+        0.8931,
+        0.9008,
+        0.9084,
+        0.916,
+        0.9237,
+        0.9389,
+        0.9466,
+        0.9542,
+        0.9618,
+        0.9695,
+        0.9771,
+        0.9847,
+        0.9924,
+        1.0,
+        1.0
+      ]
+    },
+    "feature_importances": {
+      "call": 5.5619,
+      "urltoken": 5.3953,
+      "txt": 4.4287,
+      "text": 3.9405,
+      "reply": 3.893,
+      "free": 3.6839,
+      "to": 3.4769,
+      "mobile": 3.2364,
+      "stop": 2.9741,
+      "your": 2.8261,
+      "claim": 2.7508,
+      "chat": 2.6869,
+      "150p": 2.5639,
+      "for": 2.5397,
+      "my": -2.4888
+    }
+  },
+  "algorithm": "TF-IDF + LogisticRegression"
+}
