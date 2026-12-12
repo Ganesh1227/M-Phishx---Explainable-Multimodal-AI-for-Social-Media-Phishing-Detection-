@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # M-PhishX
 
 **Explainable Multimodal Social Media Phishing Detection Using User
@@ -227,3 +228,7 @@ commands (start backend, start frontend) to run immediately — though
 `GET /api/model/versions` will report empty until you run
 `register_model_versions.py` once, since that table is intentionally
 separate from the shipped model files.
+=======
+# M-Phishx---Explainable-Multimodal-AI-for-Social-Media-Phishing-Detection-
+This research project focuses on developing an Explainable Artificial Intelligence (XAI) framework for detecting phishing attacks on social media platforms. It combines multiple data modalities, including user-profile information, message content, and URL-based features, to identify potentially malicious activities.
+>>>>>>> 5b5e1e57e2478986c7643184309f2d0a893fe7f3
